@@ -1,25 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+const user = {
+  name:"Maxxis",
+  imageUrl: "https://preview.redd.it/4xc4w8nnpp481.jpg?width=1080&crop=smart&auto=webp&s=4e03330a77d7e49e66fc87b76b1e1314424e88da",
+  imageWidth: 160,
+}
+const lista =[
+  {title: "lista legal", isLegal: true, id: 1},
+  {title: "Lista ilegal", isLegal: false, id: 2},
+  {title: "Lista mais ou menos legal", isLegal: true, id: 3}
+]
 
-function App() {
+export default function MyApp() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Eae {user.name}</h1>
+      <img
+        src={user.imageUrl}
+        style={{
+          width: user.imageWidth,
+        }}
+      />
+      <li
+        key={lista.id}
+        style={{
+          color: lista.isLegal ? 'blue' : 'gray',
+        }}
+      />
     </div>
   );
 }
-
-export default App;
